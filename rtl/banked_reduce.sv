@@ -22,7 +22,7 @@ module banked_reduce (
     logic [31:0] address;
     logic [15:0] remaining, stride, threshold;
     logic [63:0] sum;
-    logic [15:0] matches;
+    logic [15:0] match_count;
     logic [31:0] cycles;
 
     logic [31:0] last_addr;
@@ -74,7 +74,7 @@ module banked_reduce (
             stride <= '0;
             threshold <= '0;
             sum <= '0;
-            matches <= '0;
+            match_count <= '0;
             cycles <= '0;
             out_error <= 0;
             out_sum <= '0;
@@ -100,7 +100,7 @@ module banked_reduce (
                             stride <= cmd_stride;
                             threshold <= cmd_threshold;
                             sum <= 0;
-                            matches <= 0;
+                            match_count <= 0;
                             cycles <= 0;
                             state <= SCAN;
                         end
@@ -108,13 +108,13 @@ module banked_reduce (
                 end
                 SCAN: begin
                     sum <= sum + partial_sum;
-                    matches <= matches + {13'b0,selected};
+                    match_count <= match_count + {13'b0,selected};
                     cycles <= cycles + 1;
                     address <= address + issued * {16'b0,stride};
                     remaining <= remaining - {13'b0,issued};
                     if (remaining == {13'b0,issued}) begin
                         out_sum <= sum + partial_sum;
-                        out_count <= matches + {13'b0,selected};
+                        out_count <= match_count + {13'b0,selected};
                         out_cycles <= cycles + 1;
                         state <= RESULT;
                     end
