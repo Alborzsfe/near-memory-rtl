@@ -56,7 +56,7 @@ initial begin
             @(negedge clk);out_ready=0;
             if(out_valid) $fatal(1,"response not retired");
             n=n+1;
-        end else if(rc!=-1) $fatal(1,"invalid test record");
+        end else if (!(rc <= 0 && $feof(fd))) $fatal(1,"invalid test record: fields=%0d at case %0d",rc,n);
     end
     $fclose(fd);
     if(n!=311) $fatal(1,"case count %0d",n);
