@@ -1,0 +1,7 @@
+stride,count,selected,scalar_scan_cycles,banked_scan_cycles,cpu_payload_words_16bit,near_memory_result_words_16bit
+0,128,0,128,128,128,5
+1,128,68,128,32,128,5
+2,128,70,128,64,128,5
+3,128,67,128,32,128,5
+4,128,67,128,128,128,5
+8,128,68,128,128,128,5

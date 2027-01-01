@@ -1,0 +1,11 @@
+name: RTL verification
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - run: python3 tests/test_reference.py
+      - run: make test
+      - run: make synth
