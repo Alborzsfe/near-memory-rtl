@@ -9,7 +9,7 @@ test: model
 
 synth:
 	mkdir -p build
-	yosys -p 'read_verilog -sv rtl/banked_reduce.sv; hierarchy -top banked_reduce; proc; opt; memory; opt; check; stat' > build/synth.log
+	yosys -p 'read_verilog -sv rtl/banked_reduce.sv; hierarchy -top banked_reduce; proc; opt; memory; opt; check -assert; stat' > build/synth.log
 	tail -n 25 build/synth.log
 
 clean:
