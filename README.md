@@ -36,7 +36,7 @@ make test
 make synth
 ```
 
-The testbench compares hardware outputs, actual scan cycle counts, invalid commands and stable results under backpressure against 311 reference cases (300 random valid and 11 directed, including invalid/boundary cases). CI configuration is supplied to run both HDL simulation and synthesis. At initial packaging only the Python checks were run in the available cloud environment; HDL tools were not installed. The CI run must succeed before representing the RTL as verified.
+The testbench compares hardware outputs, actual scan cycle counts, invalid commands and stable results under backpressure against 311 reference cases (300 random valid and 11 directed, including invalid/boundary cases). The [verified GitHub Actions run](https://github.com/Alborzsfe/near-memory-rtl/actions/runs/53158044069) passed the Python reference tests, all 311 RTL cases under Icarus Verilog 12.0 (including response backpressure and exact cycle counts), and the Yosys 0.52 structural synthesis flow. This is behavioral RTL simulation and technology-independent synthesis, not FPGA timing closure, physical memory validation or measured performance. The current CI also makes Yosys structural-check problems fatal.
 
 ## Model results
 
